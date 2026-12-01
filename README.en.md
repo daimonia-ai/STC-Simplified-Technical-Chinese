@@ -2,7 +2,7 @@
 
 [中文](README.md) | English
 
-![STC benefits: concise replies, less filler, natural phrasing, consistent terms, clear references, preserved meaning, clear interface copy, and task receipts](https://raw.githubusercontent.com/daimonia-ai/STC-Simplified-Technical-Chinese/main/assets/stc-overview-v2.png)
+![STC benefits: concise replies, less filler, natural phrasing, precise wording, the right register, consistent terms, clear references, preserved meaning, clear interface copy, and task receipts](https://raw.githubusercontent.com/daimonia-ai/STC-Simplified-Technical-Chinese/main/assets/stc-overview-v3.png)
 
 **STC is an open-source Chinese writing specification for AI.** It provides writing rules, a dictionary, and checking tools for generating, reviewing, and rewriting Chinese. Use it through the command-line interface (CLI), a standalone skill, or a web link.
 
