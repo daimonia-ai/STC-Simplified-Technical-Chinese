@@ -221,27 +221,52 @@ export function segmentsFromJson(text) {
   return segments;
 }
 
+const afterDigit = (line, i) => /[0-9]/.test(line[i - 1] ?? '');
+// 12"， or 12" at the line end: a digit before the quote and no letter or digit after it.
+const inchLike = (line, i) => afterDigit(line, i) && !/[\p{L}\p{N}]/u.test(line[i + 1] ?? '');
+
+// Pairs quotes left to right, leaving out `skip`. An inch-like quote opens no pair but can close one ("版本 2").
+function pairLine(line, marks, skip) {
+  const pairs = [];
+  let open = -1;
+  for (const i of marks) {
+    if (i === skip) continue;
+    if (open >= 0) {
+      pairs.push([open, i]);
+      open = -1;
+    } else if (!inchLike(line, i)) open = i;
+  }
+  return pairs;
+}
+
 /**
  * ASCII double quotes have no direction, so pair them left to right on each line. A pattern that
  * requires Chinese inside would pair the closing quote of "AI" with the opening quote of the next
- * English term. A quote between a digit and a space, a punctuation mark or the line end is an inch
- * mark (12"，) and opens no pair. It can still close one ("版本 2"), and 4-14"下一步" still opens.
+ * English term. Chinese text often opens a quotation right after a number (4-14"下一步"), so a quote
+ * after a digit is an inch mark only when nothing but a space, punctuation or the line end follows.
+ * An odd count on a line means one quote is probably an inch mark: each quote after a digit is tried
+ * as that mark, and the pairing that pairs every other quote and keeps the mark outside wins.
  * Returns [{ index, text }] for every pair, including its quotes.
  */
 export function asciiQuotePairs(source) {
-  const pairs = [];
+  const result = [];
   let start = 0;
   for (const line of source.split('\n')) {
-    let open = -1;
-    for (const { index } of line.matchAll(/"/g)) {
-      if (open >= 0) {
-        pairs.push({ index: start + open, text: line.slice(open, index + 1) });
-        open = -1;
-      } else if (!/[0-9]/.test(line[index - 1] ?? '') || /[\p{L}\p{N}]/u.test(line[index + 1] ?? '')) open = index;
+    const marks = [...line.matchAll(/"/g)].map((m) => m.index);
+    const score = (pairs, skip) => (marks.length - (skip >= 0 ? 1 : 0) - 2 * pairs.length) * 2
+      + (pairs.some(([a, b]) => a < skip && skip < b) ? 1 : 0);
+    let best = pairLine(line, marks, -1);
+    if (marks.length % 2) {
+      let bestScore = score(best, -1);
+      for (const skip of marks.filter((i) => afterDigit(line, i))) {
+        const pairs = pairLine(line, marks, skip);
+        if (score(pairs, skip) < bestScore) [best, bestScore] = [pairs, score(pairs, skip)];
+      }
     }
+    for (const [a, b] of best) result.push({ index: start + a, text: line.slice(a, b + 1) });
     start += line.length + 1;
   }
-  return pairs;
+  return result;
 }
 
 export function isJsonFile(path) {

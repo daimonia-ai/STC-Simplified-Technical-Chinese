@@ -93,4 +93,8 @@ test('An inch mark after a number does not take part in quote pairing', () => {
   assert.deepEqual(quotes('对比 12" 和 15" 两种屏幕。'), []);
   // Chinese text often opens a quotation right after a number, with no space.
   assert.deepEqual(quotes('4-14"下一步"已确认，B1"双重目标"不变。').map((x) => x.match), ['"下一步"', '"双重目标"']);
+  // An odd count: the inch mark is the quote after a digit that leaves every other quote paired.
+  assert.deepEqual(quotes('客户说 "买 12" 屏幕多少钱"。').map((x) => x.match), ['"买 12" 屏幕多少钱"']);
+  assert.deepEqual(quotes('屏幕 12"屏幕，客户说 "多少钱"。').map((x) => x.match), ['"多少钱"']);
+  assert.deepEqual(quotes('客户说 "版本 2" 和 12" 屏幕。').map((x) => x.match), ['"版本 2"']);
 });
