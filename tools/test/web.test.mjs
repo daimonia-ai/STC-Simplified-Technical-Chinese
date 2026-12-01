@@ -24,7 +24,7 @@ test('web entry is current and includes every rule and complete dictionary data'
   const expected = profiles.flatMap((profile) => [...read(join(root, 'rules', `${profile}.md`)).matchAll(/^### ([GCDWI]\d+) /gm)].map((m) => m[1]));
   const actual = [...web.matchAll(/^#### ([GCDWI]\d+) /gm)].map((m) => m[1]);
   assert.deepEqual(actual.sort(), expected.sort());
-  for (const file of ['avoid.yaml', 'recommended.yaml', 'terms.example.yaml']) {
+  for (const file of ['avoid.yaml', 'recommended.yaml', 'register.yaml', 'terms.example.yaml']) {
     assert.ok(web.includes(`\`\`\`yaml\n${read(join(root, 'dictionary', file)).trimEnd()}\n\`\`\``), file);
   }
   assert.doesNotMatch(web, /\]\((?:\.\.?\/|rules\/|dictionary\/)/);

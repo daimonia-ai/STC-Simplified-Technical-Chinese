@@ -13,7 +13,8 @@
 | 📏 **User requirements** | The count, length, format, and required content that the user specifies take priority over the default style. |
 | ✂️ **Length** | Give the answer or result first. Expand as the task requires. |
 | 🧹 **Unnecessary content** | Remove pleasantries, repeated conclusions, and explanations or exclusions the reader does not need. |
-| 💬 **Words and sentences** | Use familiar words and complete sentences. Remove stock phrases, slogans, and empty modifiers. |
+| 💬 **Words and sentences** | Use the common words of the reader's field and complete sentences. Remove stock phrases, slogans, and empty modifiers. Use the standard name when one exists. When none exists, state the specific facts. |
+| 🗂️ **Register** | Formal documents and customer-facing materials use the written register: no colloquial words, slang, or figures of speech. Chat replies and interface hints can be colloquial. |
 | 📚 **Terms** | Use one name for each object and action. Follow the project term list for product and feature names. |
 | 🎯 **References** | Name the subject, condition, and action so readers do not have to guess what a pronoun refers to. |
 | 🛡️ **Meaning** | Keep facts, numbers, negation, permissions, and real uncertainty. |
@@ -287,7 +288,7 @@ STC also supports these tasks:
 | Part | What it contains | Location |
 |---|---|---|
 | Rules | General rules, rules for each of four profiles, rewrite rules, and the bundled interface reference | [`rules/`](rules/) |
-| Dictionary | Recommended words (one meaning each), words to avoid (each with a replacement), and a template for a project term list | [`dictionary/`](dictionary/) |
+| Dictionary | Recommended words (one meaning each), words to avoid (each with a replacement), a register list (colloquial words, slang, and figures of speech), and a template for a project term list | [`dictionary/`](dictionary/) |
 | Core rules snippet | Core rules to paste into AGENTS.md or CLAUDE.md | [`snippets/agents-md.md`](snippets/agents-md.md) |
 | Skill | A skill that agents load when they write, rewrite, or review Chinese | [`SKILL.md`](SKILL.md) |
 | CLI | `stc init` installs STC in a project. `stc check` finds the problems that a machine can detect. `stc update` updates STC to the latest version | [`tools/`](tools/) |
@@ -302,7 +303,7 @@ The rules are divided into four profiles by reader and purpose, plus a set of ge
 | Profile | Text type | Main difference |
 |---|---|---|
 | for chat | An agent replies to a person in a conversation | "I" and "you" are allowed. The first sentence answers the question |
-| for document | Text for people to read: reports, proposals, manuals, code comments, commit messages | Use names as subjects. For proposals addressed to customers, follow W2 for pronouns |
+| for document | Text for people to read: reports, proposals, manuals, code comments, commit messages | Use names as subjects. Formal documents use the written register (G23). For proposals addressed to customers, follow W2 for pronouns |
 | for web dev | Text that users see in a web page or an app | Address readers as “你” (you); “我 / 我们” (I / we) refer to the publisher (W2). Use one reader perspective within each UI unit (W10). Buttons start with a verb. Sort explanatory sentences into three tiers (W9) |
 | for instruction writing | Rules for agents: system prompts, AGENTS.md, skills | Strength words are limited to four fixed pairs (must/must not, should/should not, may/need not, can/cannot) |
 

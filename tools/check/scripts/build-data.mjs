@@ -9,7 +9,7 @@ const dictionaryDir = join(here, '..', '..', '..', 'dictionary');
 const outDir = join(here, '..', 'data');
 mkdirSync(outDir, { recursive: true });
 
-for (const name of ['avoid', 'recommended']) {
+for (const name of ['avoid', 'recommended', 'register']) {
   const entries = parse(readFileSync(join(dictionaryDir, `${name}.yaml`), 'utf8'));
   writeFileSync(join(outDir, `${name}.json`), JSON.stringify(entries, null, 2) + '\n');
   console.log(`${name}.json：${entries.length} 条`);

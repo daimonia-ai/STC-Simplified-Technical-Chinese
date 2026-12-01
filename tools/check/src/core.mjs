@@ -5,6 +5,7 @@ import { segmentsFromCode, segmentsFromJson, segmentsFromMarkdown, isCodeFile, i
 import { antiEchoCandidates } from './anti-echo.mjs';
 import { uiPronounIssues } from './ui-pronouns.mjs';
 import { uiEchoIssues } from './ui-echo.mjs';
+import { compileRegister, registerHits, registerScope } from './register.mjs';
 
 export const PROFILES = ['for-chat', 'for-document', 'for-web-dev', 'for-instruction-writing'];
 
@@ -32,7 +33,7 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export function loadDictionary() {
   const read = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
-  return { avoid: read('avoid') };
+  return { avoid: read('avoid'), register: read('register') };
 }
 
 function compileEntry(entry) {
@@ -88,12 +89,16 @@ function sentenceLength(sentence) {
   return cjk + words;
 }
 
-/** Returns a sorted list of issues: { line, col, rule, level, message, match }. */
-export function lintSegments(segments, profile, dictionary) {
+/**
+ * Returns a sorted list of issues: { line, col, rule, level, message, match }.
+ * `register` is the G23 scope from registerScope(); it depends on the file, so lintText passes it.
+ */
+export function lintSegments(segments, profile, dictionary, { register = registerScope(profile) } = {}) {
   const issues = [];
   const entries = dictionary.avoid
     .filter((e) => !e.profiles || e.profiles.includes(profile))
     .map((e) => ({ entry: e, patterns: compileEntry(e), soft: CONTEXT_DEPENDENT.some((p) => e.avoid.startsWith(p)) }));
+  const registerWords = compileRegister(dictionary.register, register);
 
   const add = (segment, index, rule, level, message, match, entry) => {
     issues.push({ ...locate(segment, index), rule, level, message, match, ...issueAdvice(rule, message, entry, match) });
@@ -124,6 +129,11 @@ export function lintSegments(segments, profile, dictionary) {
           }
         });
       }
+    }
+
+    // Review only: a quotation, a product name or an interface hint can keep the word.
+    for (const hit of registerHits(segment.text, registerWords)) {
+      add(segment, hit.index, 'G23', 'warning', `${hit.entry.type}：${hit.entry.why}。推荐写法：${hit.entry.use}`, hit.match, hit.entry);
     }
 
     if (profile === 'for-web-dev') {
@@ -183,7 +193,7 @@ export function lintSegments(segments, profile, dictionary) {
 export function lintText(text, { path = 'stdin.md', profile, dictionary = loadDictionary() } = {}) {
   const chosen = profile ?? detectProfile(path);
   const lines = text.split(/\r?\n/);
-  const findings = lintSegments(segmentsFor(path, text), chosen, dictionary);
+  const findings = lintSegments(segmentsFor(path, text), chosen, dictionary, { register: registerScope(chosen, path) });
   if (chosen === 'for-web-dev') findings.push(...uiPronounIssues(text, path), ...uiEchoIssues(text, path));
   const issues = findings.sort((a, b) => a.line - b.line || a.col - b.col).map((issue) => ({
     ...issueAdvice(issue.rule, issue.message, undefined, issue.match), ...issue, context: lines[issue.line - 1] ?? '',

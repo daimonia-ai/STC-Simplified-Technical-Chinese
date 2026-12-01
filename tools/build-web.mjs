@@ -20,6 +20,7 @@ const SOURCES = [
   ['dictionary/README.md', 'dictionary-guide', '词表说明'],
   ['dictionary/avoid.yaml', 'avoid-words', '不推荐写法词表'],
   ['dictionary/recommended.yaml', 'recommended-words', '推荐词表'],
+  ['dictionary/register.yaml', 'register-words', '语体词表'],
   ['dictionary/terms.example.yaml', 'project-terms', '项目术语表模板'],
 ];
 const anchors = new Map([['SKILL.md', 'core-workflow'], ...SOURCES.map(([file, id]) => [file, id])]);
