@@ -1,7 +1,7 @@
 // Checks text segments against STC rules and the avoid list.
 import { readFileSync } from 'node:fs';
 import { issueAdvice } from './advice.mjs';
-import { segmentsFromCode, segmentsFromJson, segmentsFromMarkdown, isCodeFile, isJsonFile } from './extract.mjs';
+import { asciiQuotePairs, segmentsFromCode, segmentsFromJson, segmentsFromMarkdown, isCodeFile, isJsonFile } from './extract.mjs';
 import { antiEchoCandidates } from './anti-echo.mjs';
 import { uiPronounIssues } from './ui-pronouns.mjs';
 import { uiEchoIssues } from './ui-echo.mjs';
@@ -28,6 +28,7 @@ const CONTEXT_DEPENDENT = ['部分', '优化', '实现', '相关'];
 
 const MAX_SENTENCE = 40;
 const CJK = '\\u4e00-\\u9fff';
+const HAS_CJK = new RegExp(`[${CJK}]`);
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -165,10 +166,9 @@ export function lintSegments(segments, profile, dictionary, { register = registe
     scan(original, /[「」『』]/g, (m) =>
       add(segment, m.index, 'G17', 'error', '引号必须使用全角双引号“”和单引号‘’，不使用直角引号', m[0]),
     );
-    scan(original, new RegExp(`"[^"\\n]*[${CJK}][^"\\n]*"`, 'g'), (m) =>
-      add(segment, m.index, 'G17', 'warning', '中文里的引号宜使用全角双引号“”', m[0]),
-      original.quotationText ?? original.text,
-    );
+    for (const pair of asciiQuotePairs(original.quotationText ?? original.text)) {
+      if (HAS_CJK.test(pair.text)) add(segment, pair.index, 'G17', 'warning', '中文里的引号宜使用全角双引号“”', pair.text);
+    }
     scan(original, new RegExp(`[${CJK}][A-Za-z0-9]|[A-Za-z0-9][${CJK}]`, 'g'), (m) =>
       add(segment, m.index, 'G19', 'warning', '中文与英文、数字之间宜空一格', m[0]),
     );

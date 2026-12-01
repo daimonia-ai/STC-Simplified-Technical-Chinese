@@ -1,0 +1,51 @@
+{
+  "time": "2026-12-01T15:04:41.622480+08:00",
+  "ref": "fix: pair ASCII quotes left to right in the G17 quote check",
+  "by": null,
+  "head": "687cbdaa6a7cd185ebe5b722cc9a583a9a3149f9",
+  "base": "15e2fbe8b3d5b2a9e04e8a3d1f1838fe781c469d",
+  "whole": false,
+  "reviewer": {
+    "name": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  "degraded": null,
+  "round": 1,
+  "files": [
+    {
+      "path": "tools/check/src/core.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "bd0872a978316d2ae1f71fe62d46f1d598303b65",
+      "final": "bd0872a978316d2ae1f71fe62d46f1d598303b65"
+    },
+    {
+      "path": "tools/check/src/extract.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "375d83c522259c1dc6b74fc21076cdad588092d5",
+      "final": "59c969b206a701dd90fdfb7e538c215913a94022"
+    },
+    {
+      "path": "tools/check/src/register.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "5d601247e31ee850196eca980d69802465d09367",
+      "final": "ca40f0de3be41a507dcbde925b62432c47115ca2"
+    },
+    {
+      "path": "tools/test/markdown-quotes.test.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "a96633d2b72cacac42a5c62453cdce037f24e17f",
+      "final": "5ddc700464ea4bcec34e3d0bd7729b4b137b814a"
+    }
+  ],
+  "findings": {
+    "must": 2,
+    "should": 0,
+    "nit": 0
+  },
+  "adopted": 2,
+  "rejected": []
+}
