@@ -36,6 +36,16 @@ test('UI reference includes the canonical G20 dependency without unrelated gener
   assert.doesNotMatch(output, /^### G(?:19|21) /m);
 });
 
+test('UI reference includes G23, so customer proposals and share pages get the register rule', () => {
+  const general = read(root, 'rules/for-all.md');
+  const section = general.slice(general.indexOf('### G23 ')).trim();
+  const output = renderUiReference(root);
+  assert.ok(section.length > 100);
+  assert.ok(output.includes(section));
+  assert.ok(output.indexOf('### G20 ') < output.indexOf('### G23 '));
+  assert.ok(output.indexOf('### G23 ') < output.indexOf('## 推荐词表'));
+});
+
 test('G20 edits invalidate the reference and a missing dependency cannot overwrite it', (t) => {
   const dir = fixture(t);
   writeUiReference(dir);

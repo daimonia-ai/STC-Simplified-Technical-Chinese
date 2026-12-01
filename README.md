@@ -13,7 +13,8 @@
 | 📏 **用户要求** | 用户指定的数量、长度、格式和必含内容，优先于默认写法。 |
 | ✂️ **篇幅** | 先给答案或结果，按任务需要展开。 |
 | 🧹 **多余内容** | 删除客套、重复结论和无关解释，包括读者不需要的排除说明。 |
-| 💬 **用词和句子** | 用熟悉的词和自然完整的句子，删掉套话、口号和空泛修饰。 |
+| 💬 **用词和句子** | 用读者所在领域的通用词和自然完整的句子，删掉套话、口号和空泛修饰。有标准名称写名称，没有名称写具体事实。 |
+| 🗂️ **语体** | 正式文档和对客材料用书面语体，不用口语词、俚语和比喻说法；对话和界面提示可以用口语，但不用俚语和比喻说法。 |
 | 📚 **术语** | 同一个对象和动作固定一种叫法，产品名和功能名遵循项目术语表。 |
 | 🎯 **指代** | 说清对象、条件和动作，避免读者猜“他们”“它”指什么。 |
 | 🛡️ **原意** | 保留事实、数字、否定词、权限和真实不确定性。 |
@@ -168,7 +169,7 @@ npx skills add \
 
 可用 `--agent codex`、`--agent claude-code` 或 `--agent hermes-agent` 指定 Agent，`--global` 安装到个人技能目录。其他选项见[安装器文档](https://github.com/vercel-labs/skills#available-options)。
 
-手动安装时，从 [GitHub Releases](https://github.com/daimonia-ai/STC-Simplified-Technical-Chinese/releases/latest) 下载 `stc-skill-0.6.0.zip`，将包里的 `stc/` 放到 Agent 的技能目录。默认规则的配置方法见 [Onboarding for Agents](ONBOARDING.md)。
+手动安装时，从 [GitHub Releases](https://github.com/daimonia-ai/STC-Simplified-Technical-Chinese/releases/latest) 下载 `stc-skill-0.7.0.zip`，将包里的 `stc/` 放到 Agent 的技能目录。默认规则的配置方法见 [Onboarding for Agents](ONBOARDING.md)。
 
 ### 检查文件
 
@@ -276,7 +277,7 @@ STC 给中文补上这一套，从一开始就按 AI agent 能直接使用来设
 | 组成 | 内容 | 位置 |
 |---|---|---|
 | 规则 | 通用规则、四个场景的规则、改写规则，以及合并后的界面参考 | [`rules/`](rules/) |
-| 词表 | 推荐词（一个词一个意思）、不推荐写法（附推荐写法）、项目术语表模板 | [`dictionary/`](dictionary/) |
+| 词表 | 推荐词（一个词一个意思）、不推荐写法（附推荐写法）、语体词表、项目术语表模板 | [`dictionary/`](dictionary/) |
 | 核心规则片段 | 可粘贴到 AGENTS.md 或 CLAUDE.md 的核心规则 | [`snippets/agents-md.md`](snippets/agents-md.md) |
 | skill | agent 写、改、审中文时加载的技能包 | [`SKILL.md`](SKILL.md) |
 | 命令行工具 | `stc init` 把 STC 装进项目，`stc check` 找出机器能判断的问题，`stc update` 更新到最新版本 | [`tools/`](tools/) |
@@ -291,7 +292,7 @@ STC 给中文补上这一套，从一开始就按 AI agent 能直接使用来设
 | 场景 | 写的是什么 | 和其他场景的主要区别 |
 |---|---|---|
 | for chat | agent 在对话里回复人 | 可以用“我”“你”；第一句回答问题 |
-| for document | 给人读的文字：报告、方案、手册、代码注释、提交说明 | 主语写名称；面向客户的方案文案按 W2 写人称 |
+| for document | 给人读的文字：报告、方案、手册、代码注释、提交说明 | 主语写名称；正式文档用书面语体（G23）；面向客户的方案文案按 W2 写人称 |
 | for web dev | 网页和应用界面上给用户看的文字 | “你”指读者，“我”“我们”指产品方（W2）；同一处界面统一称呼读者（W10）；按钮以动词开头；说明句分三档处理（W9） |
 | for instruction writing | 写给 agent 执行的规则：系统提示词、AGENTS.md、skill | 要求的强度只用“必须、不得、宜、不宜、可、不必、能、不能” |
 

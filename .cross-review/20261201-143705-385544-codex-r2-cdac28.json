@@ -1,0 +1,97 @@
+{
+  "time": "2026-12-01T14:37:05.385440+08:00",
+  "ref": "feat: add G23 register rule and flag spoken words in formal documents",
+  "by": null,
+  "head": "c746c016b9528902020c146adee62efd1769671e",
+  "base": "f261681a786ccad4c984c0ce44d7d83211ebe66c",
+  "whole": false,
+  "reviewer": {
+    "name": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  "degraded": null,
+  "round": 2,
+  "files": [
+    {
+      "path": "README.en.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "675a6f2b31ff750fd71f93387c40e159483c9805",
+      "final": "675a6f2b31ff750fd71f93387c40e159483c9805"
+    },
+    {
+      "path": "README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "e1f7540f7b588c67c0c2b6a785fc3b6b4e190479",
+      "final": "e1f7540f7b588c67c0c2b6a785fc3b6b4e190479"
+    },
+    {
+      "path": "SKILL.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "949ebe295d63fb93503454d69f604eee6ed2651a",
+      "final": "acb22d73e5d51d3abb28d53458bb64f0ba9d7743"
+    },
+    {
+      "path": "dictionary/README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "faa7aca817eed4c7c8b14b2a1924cc3f7fd63d7c",
+      "final": "98e6e2571904b1f019f67f520468da1876df11fc"
+    },
+    {
+      "path": "rules/README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "98ce4fb75f5cc9bb819dd2e40886fbab339c8aef",
+      "final": "98ce4fb75f5cc9bb819dd2e40886fbab339c8aef"
+    },
+    {
+      "path": "rules/for-all.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "d42eabd296e2e5813549a003dd0b304a56fcfe3f",
+      "final": "c32d65cbc74b9e3f7cb50cc90e392aba5b4d052d"
+    },
+    {
+      "path": "rules/for-document.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "52fc5bb3f317a0520dc8a9fc717a38bd87817e47",
+      "final": "52fc5bb3f317a0520dc8a9fc717a38bd87817e47"
+    },
+    {
+      "path": "rules/for-web-dev.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "155c936d54d4c1c2564a229017039a1e339f4292",
+      "final": "155c936d54d4c1c2564a229017039a1e339f4292"
+    },
+    {
+      "path": "rules/rewrite.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "5593e3a0d96ea68ca6e318d36ffccb2dc8c8987d",
+      "final": "5593e3a0d96ea68ca6e318d36ffccb2dc8c8987d"
+    },
+    {
+      "path": "tools/README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "9345f4f51489a504dfd5cd214ae323805dc48d85",
+      "final": "7a272008a20a6b094ab9414f7cb8f8557ff95fd5"
+    }
+  ],
+  "findings": {
+    "must": 4,
+    "should": 2,
+    "nit": 0
+  },
+  "adopted": 5,
+  "rejected": [
+    {
+      "reason": "引号内不检查：STC 全部词级检查都把引号里的文字当作引用或提到某个词；检查命令分不清引用和强调，G23 正文写明引号强调同样要改写，tools/README 写明靠审阅找出"
+    }
+  ]
+}

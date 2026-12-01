@@ -1,0 +1,93 @@
+{
+  "time": "2026-12-01T14:37:05.105110+08:00",
+  "ref": "feat: add G23 register rule and flag spoken words in formal documents",
+  "by": null,
+  "head": "fe82ee3772e8f900720214db585975b030bb8f1b",
+  "base": "f261681a786ccad4c984c0ce44d7d83211ebe66c",
+  "whole": false,
+  "reviewer": {
+    "name": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  "degraded": null,
+  "round": 1,
+  "files": [
+    {
+      "path": "README.en.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "2fe0c7cbe06284d4090452f48cc8a306d3317b0c",
+      "final": "675a6f2b31ff750fd71f93387c40e159483c9805"
+    },
+    {
+      "path": "README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "f9b654eeacc780f209087c22034d311d708ffa8b",
+      "final": "e1f7540f7b588c67c0c2b6a785fc3b6b4e190479"
+    },
+    {
+      "path": "SKILL.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "dc4cb54edb689a5c05df03e830381a587f466e4d",
+      "final": "acb22d73e5d51d3abb28d53458bb64f0ba9d7743"
+    },
+    {
+      "path": "dictionary/README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "d894420324ccb52ba5886a5bee250158312f68da",
+      "final": "98e6e2571904b1f019f67f520468da1876df11fc"
+    },
+    {
+      "path": "rules/README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "98ce4fb75f5cc9bb819dd2e40886fbab339c8aef",
+      "final": "98ce4fb75f5cc9bb819dd2e40886fbab339c8aef"
+    },
+    {
+      "path": "rules/for-all.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "5e690ca73d63b254588bbd3542917750b6c9f2cb",
+      "final": "c32d65cbc74b9e3f7cb50cc90e392aba5b4d052d"
+    },
+    {
+      "path": "rules/for-document.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "52fc5bb3f317a0520dc8a9fc717a38bd87817e47",
+      "final": "52fc5bb3f317a0520dc8a9fc717a38bd87817e47"
+    },
+    {
+      "path": "rules/for-web-dev.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "155c936d54d4c1c2564a229017039a1e339f4292",
+      "final": "155c936d54d4c1c2564a229017039a1e339f4292"
+    },
+    {
+      "path": "rules/rewrite.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "5593e3a0d96ea68ca6e318d36ffccb2dc8c8987d",
+      "final": "5593e3a0d96ea68ca6e318d36ffccb2dc8c8987d"
+    },
+    {
+      "path": "tools/README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "f9725ffe8cb6983dac58aea9b4f857ade0971e6b",
+      "final": "7a272008a20a6b094ab9414f7cb8f8557ff95fd5"
+    }
+  ],
+  "findings": {
+    "must": 2,
+    "should": 2,
+    "nit": 0
+  },
+  "adopted": 4,
+  "rejected": []
+}

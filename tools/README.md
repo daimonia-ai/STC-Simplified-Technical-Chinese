@@ -183,6 +183,29 @@ stc check 指定文档.md --anti-echo --review-decisions 审阅决定.json
 
 项目已有内容提取脚本时，可从 `tools/check/src/anti-echo.mjs` 导入 `reviewAntiEcho(files, decisions)`。`files` 中每项包含 `path`、`issues` 和原文件的 SHA-256 `contentHash`；每条问题须提供原文 `context`。函数返回 `pending` 和 `accepted`，CI 须在 `pending` 非空时失败。
 
+### 语体检查（G23）
+
+语体词表 [`dictionary/register.yaml`](../dictionary/register.yaml) 收了常见的口语词、俚语和比喻说法，例如“多少钱”“买”“底子”。正式文档和对客材料里出现这些词时，检查命令标为待确认。
+
+| 场景和文件 | 检查的类别 |
+|---|---|
+| for document | 口语、俚语、比喻 |
+| for web dev 的 HTML、Markdown 和纯文本：对客方案、分享页、官网正文 | 口语、俚语、比喻 |
+| for web dev 的脚本代码和 JSON：界面上的按钮、提示和报错 | 俚语、比喻 |
+| for chat、for instruction writing | 不检查 |
+
+- 命中的词不计入需修改项，不影响退出码，`--anti-echo` 也不阻止通过。`--json` 里记为 `rule: "G23"`、`level: "warning"`，计入 `warnings`。
+- 同一行内引号里的原话不检查。引号包括 `“”` `‘’` `「」` `『』` 和英文双引号。检查命令分不清引用和强调，用引号强调的口语词和比喻说法要靠审阅找出。
+- 含这些字的标准词不检查，例如“购买”“买方”“洗钱”“钱塘区”。例外写在词条的 `except` 字段。
+- 同一处命中几个词条时，只报最长的词，例如“多少钱”不再单独报“钱”。
+
+范围按文件类型判断，有两处判断不了：
+
+- HTML 页面里的按钮和提示，也按正文检查。界面按钮里的口语可以保留。
+- 对客正文写在 TSX、Vue 这类代码里时，口语词不检查。这类文件要检查两遍：用默认场景查人称和界面规则，再加 `--profile for-document` 查语体。
+
+误报的处理见[词表说明](../dictionary/README.md#误报怎么处理)。
+
 ### 检查什么
 
 | 编号 | 检查 | 级别 |
@@ -192,6 +215,7 @@ stc check 指定文档.md --anti-echo --review-decisions 审阅决定.json
 | G17 | 直角引号 | 错误 |
 | G19 | 中文与英文、数字之间没有空格 | 警告 |
 | G20 | 排除说明、自证，以及界面中的制作标签、复述标题的说明、操作提示、指位置的话、写给内部的话 | 待复核；`--anti-echo` 阻止未处理项通过 |
+| G23 | 正式文档和对客材料里的口语词、俚语和比喻说法，见上文“语体检查” | 待确认 |
 | C3 | 对话里的感叹号 | 错误 |
 | D1 | 文档里的“他、她、它” | 错误 |
 | W1 | 界面中的“你们、他们、她们、它们、咱们、大家、他、她、它” | 错误 |
