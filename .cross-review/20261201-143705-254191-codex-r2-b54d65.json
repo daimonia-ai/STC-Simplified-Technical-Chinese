@@ -1,0 +1,114 @@
+{
+  "time": "2026-12-01T14:37:05.254092+08:00",
+  "ref": "feat: add G23 register rule and flag spoken words in formal documents",
+  "by": null,
+  "head": "c746c016b9528902020c146adee62efd1769671e",
+  "base": "f261681a786ccad4c984c0ce44d7d83211ebe66c",
+  "whole": false,
+  "reviewer": {
+    "name": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  "degraded": null,
+  "round": 2,
+  "files": [
+    {
+      "path": "dictionary/avoid.yaml",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "03650d87e5c3a033e192dc41092b5caccb4bcf07",
+      "final": "03650d87e5c3a033e192dc41092b5caccb4bcf07"
+    },
+    {
+      "path": "dictionary/register.yaml",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "fec72e0a7d7462170a5d5230c8ed7d3c4e2d4fdc",
+      "final": "eee0e8051424074fa5b638b3be5b071d5c127b2f"
+    },
+    {
+      "path": "evals/evals.json",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "065b30450f0d1305cd80a8fe8220c159632d4b76",
+      "final": "065b30450f0d1305cd80a8fe8220c159632d4b76"
+    },
+    {
+      "path": "tools/build-ui-reference.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "06bf1925597e180c5e958bba00df6399f377044e",
+      "final": "06bf1925597e180c5e958bba00df6399f377044e"
+    },
+    {
+      "path": "tools/build-web.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "a2271a168818ae1dab31cfe639ef1cbc51109805",
+      "final": "a2271a168818ae1dab31cfe639ef1cbc51109805"
+    },
+    {
+      "path": "tools/check/scripts/build-data.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "99f46ada0bd74addeac02cd71f45d9758b2edcae",
+      "final": "99f46ada0bd74addeac02cd71f45d9758b2edcae"
+    },
+    {
+      "path": "tools/check/src/advice.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "3c54db0989bbe77de39200cb798cc2fd70da7d68",
+      "final": "3c54db0989bbe77de39200cb798cc2fd70da7d68"
+    },
+    {
+      "path": "tools/check/src/core.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "f92caaf05a2488585a8bffe8e378899b47508471",
+      "final": "f92caaf05a2488585a8bffe8e378899b47508471"
+    },
+    {
+      "path": "tools/check/src/register.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "880309d0b01bf5c8bd9439eafff67bba9040f98d",
+      "final": "880309d0b01bf5c8bd9439eafff67bba9040f98d"
+    },
+    {
+      "path": "tools/test/register.test.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "fffe34d09f55757379a97afc54ac52c745b91bbb",
+      "final": "6373e7fa729639abbe07dc2a80541a585e45590c"
+    },
+    {
+      "path": "tools/test/ui-reference.test.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "f9156524b2dc48843222db404739918833c616cc",
+      "final": "f9156524b2dc48843222db404739918833c616cc"
+    },
+    {
+      "path": "tools/test/web.test.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "8917990f7eb5935f61e638012be82a00b6e78af4",
+      "final": "8917990f7eb5935f61e638012be82a00b6e78af4"
+    }
+  ],
+  "findings": {
+    "must": 3,
+    "should": 0,
+    "nit": 0
+  },
+  "adopted": 1,
+  "rejected": [
+    {
+      "reason": "按节点区分正文和界面：保留按文件类型判断，局限和检查两遍的做法写进 tools/README；命中只是待确认，按节点判断的复杂度不值得"
+    },
+    {
+      "reason": "引号内不检查：STC 全部词级检查都把引号里的文字当作引用或提到某个词；检查命令分不清引用和强调，G23 正文写明引号强调同样要改写，tools/README 写明靠审阅找出"
+    }
+  ]
+}

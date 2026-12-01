@@ -1,0 +1,51 @@
+{
+  "time": "2026-12-01T14:40:04.958761+08:00",
+  "ref": "feat: add G23 register rule and flag spoken words in formal documents",
+  "by": null,
+  "head": "ec35ce7290f8164101926f0096f5dc9944f767a7",
+  "base": "f261681a786ccad4c984c0ce44d7d83211ebe66c",
+  "whole": false,
+  "reviewer": {
+    "name": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  "degraded": null,
+  "round": 3,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "acb22d73e5d51d3abb28d53458bb64f0ba9d7743",
+      "final": "acb22d73e5d51d3abb28d53458bb64f0ba9d7743"
+    },
+    {
+      "path": "dictionary/README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "98e6e2571904b1f019f67f520468da1876df11fc",
+      "final": "a71506d8e404e68850b24113ca90b0a943f09c6a"
+    },
+    {
+      "path": "rules/for-all.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "c32d65cbc74b9e3f7cb50cc90e392aba5b4d052d",
+      "final": "08f7c374135e9a00a1459e8e3839141c470c50ee"
+    },
+    {
+      "path": "tools/README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "7a272008a20a6b094ab9414f7cb8f8557ff95fd5",
+      "final": "7a272008a20a6b094ab9414f7cb8f8557ff95fd5"
+    }
+  ],
+  "findings": {
+    "must": 3,
+    "should": 1,
+    "nit": 0
+  },
+  "adopted": 4,
+  "rejected": []
+}

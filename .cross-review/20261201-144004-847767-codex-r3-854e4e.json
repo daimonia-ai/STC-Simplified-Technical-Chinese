@@ -1,0 +1,41 @@
+{
+  "time": "2026-12-01T14:40:04.847641+08:00",
+  "ref": "feat: add G23 register rule and flag spoken words in formal documents",
+  "by": null,
+  "head": "ec35ce7290f8164101926f0096f5dc9944f767a7",
+  "base": "f261681a786ccad4c984c0ce44d7d83211ebe66c",
+  "whole": false,
+  "reviewer": {
+    "name": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  "degraded": null,
+  "round": 3,
+  "files": [
+    {
+      "path": "dictionary/register.yaml",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "eee0e8051424074fa5b638b3be5b071d5c127b2f",
+      "final": "bf5eac473086ce554a1e864a18c8240e5ba6b2d6"
+    },
+    {
+      "path": "tools/test/register.test.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "6373e7fa729639abbe07dc2a80541a585e45590c",
+      "final": "159358ea51d70d50c91ca958e731b8908427b6ff"
+    }
+  ],
+  "findings": {
+    "must": 3,
+    "should": 0,
+    "nit": 0
+  },
+  "adopted": 2,
+  "rejected": [
+    {
+      "reason": "引号内不检查：STC 全部词级检查都把引号里的文字当作引用或提到某个词；检查命令分不清引用和强调，G23 正文写明引号强调同样要改写，tools/README 写明靠审阅找出"
+    }
+  ]
+}
