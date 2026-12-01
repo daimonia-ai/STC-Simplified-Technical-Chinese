@@ -97,6 +97,12 @@ test('写在 TSX 里的对客正文，指定 for-document 后检查口语词', (
   assert.deepEqual(matches(code, { path: 'Proposal.tsx', profile: 'for-document' }), ['买', '钱']);
 });
 
+test('英文双引号按从左到右配对，两段英文引文之间的中文照常检查', () => {
+  const line = '定义 "prediction AI" 这个品类，本方案以品类定义权打法为核心，在 "ChatGPT" 里建立认知。';
+  assert.deepEqual(matches(line, { profile: 'for-document' }), ['打法']);
+  assert.deepEqual(matches('用户问 "这个多少钱" 和 "哪家好"。', { profile: 'for-document' }), []);
+});
+
 test('引号只在同一行内豁免', () => {
   assert.deepEqual(matches('访谈原话：“人和钱都在”。', { profile: 'for-document' }), []);
   assert.deepEqual(matches('访谈原话：“人和\n钱都在”。', { profile: 'for-document' }), ['钱']);

@@ -43,11 +43,14 @@ function excepted(text, index, word, exceptions = []) {
 const HAN = '\\u4e00-\\u9fff';
 // Quoted questions and interview lines are spoken on purpose. The caller already blanks “” and ‘’;
 // ASCII quotes around Chinese and corner quotes get the same treatment here (G17 reports the quote style).
-const OTHER_QUOTES = new RegExp(`"[^"\\n]*[${HAN}][^"\\n]*"|「[^」\\n]*」|『[^』\\n]*』`, 'g');
+// ASCII quotes have no direction, so pair them left to right; a pattern that requires Chinese inside
+// would pair the closing quote of "prediction AI" with the opening quote of the next English term.
+const OTHER_QUOTES = /"[^"\n]*"|「[^」\n]*」|『[^』\n]*』/g;
+const HAS_HAN = new RegExp(`[${HAN}]`);
 
 /** Returns [{ index, match, entry }], sorted by position. Overlapping hits keep the longer word. */
 export function registerHits(source, compiled) {
-  const text = source.replace(OTHER_QUOTES, (s) => ' '.repeat(s.length));
+  const text = source.replace(OTHER_QUOTES, (s) => (s[0] !== '"' || HAS_HAN.test(s) ? ' '.repeat(s.length) : s));
   const hits = [];
   for (const { entry, word } of compiled) {
     if (!word) continue;
