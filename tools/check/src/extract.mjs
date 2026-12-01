@@ -224,17 +224,20 @@ export function segmentsFromJson(text) {
 /**
  * ASCII double quotes have no direction, so pair them left to right on each line. A pattern that
  * requires Chinese inside would pair the closing quote of "AI" with the opening quote of the next
- * English term. On a line with an odd count, a quote right after a digit is an inch mark (12").
+ * English term. A quote between a digit and a space, a punctuation mark or the line end is an inch
+ * mark (12"，) and opens no pair. It can still close one ("版本 2"), and 4-14"下一步" still opens.
  * Returns [{ index, text }] for every pair, including its quotes.
  */
 export function asciiQuotePairs(source) {
   const pairs = [];
   let start = 0;
   for (const line of source.split('\n')) {
-    let marks = [...line.matchAll(/"/g)].map((m) => m.index);
-    if (marks.length % 2) marks = marks.filter((i) => !/[0-9]/.test(line[i - 1] ?? ''));
-    for (let k = 0; k + 1 < marks.length; k += 2) {
-      pairs.push({ index: start + marks[k], text: line.slice(marks[k], marks[k + 1] + 1) });
+    let open = -1;
+    for (const { index } of line.matchAll(/"/g)) {
+      if (open >= 0) {
+        pairs.push({ index: start + open, text: line.slice(open, index + 1) });
+        open = -1;
+      } else if (!/[0-9]/.test(line[index - 1] ?? '') || /[\p{L}\p{N}]/u.test(line[index + 1] ?? '')) open = index;
     }
     start += line.length + 1;
   }

@@ -50,7 +50,8 @@ const blank = (s) => ' '.repeat(s.length);
 /** Returns [{ index, match, entry }], sorted by position. Overlapping hits keep the longer word. */
 export function registerHits(source, compiled) {
   let text = source.replace(CORNER_QUOTES, blank);
-  for (const pair of asciiQuotePairs(source)) {
+  // Pair on the masked text, so an ASCII quote inside 「」 cannot pair with one outside.
+  for (const pair of asciiQuotePairs(text)) {
     if (HAS_HAN.test(pair.text)) text = text.slice(0, pair.index) + blank(pair.text) + text.slice(pair.index + pair.text.length);
   }
   const hits = [];

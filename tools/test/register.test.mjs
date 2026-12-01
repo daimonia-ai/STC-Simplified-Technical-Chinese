@@ -104,6 +104,9 @@ test('英文双引号按从左到右配对，两段英文引文之间的中文�
   // An inch mark after a number is not a quote.
   assert.deepEqual(matches('尺寸 12"，方案打法，在 "ChatGPT" 中。', { profile: 'for-document' }), ['打法']);
   assert.deepEqual(matches('页面写着 "版本 2" 和 "护城河"。', { profile: 'for-document' }), []);
+  assert.deepEqual(matches('屏幕 12"，客户说 "版本 2" 和 "多少钱"。', { profile: 'for-document' }), []);
+  // An unpaired ASCII quote inside 「」 does not pair with a quote outside it.
+  assert.deepEqual(matches('客户说「这是 "AI」；方案打法称为 "ChatGPT"。', { profile: 'for-document' }), ['打法']);
 });
 
 test('引号只在同一行内豁免', () => {

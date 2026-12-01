@@ -87,4 +87,10 @@ test('An inch mark after a number does not take part in quote pairing', () => {
   assert.deepEqual(quotes(line).map((x) => [x.col, x.match]), [[line.indexOf('"你好"') + 1, '"你好"']]);
   const version = '页面写着 "版本 2" 和 "护城河"。';
   assert.deepEqual(quotes(version).map((x) => x.match), ['"版本 2"', '"护城河"']);
+  // An inch mark and a quotation that closes after a digit on the same line.
+  const both = '屏幕 12"，客户说 "版本 2" 和 "多少钱"。';
+  assert.deepEqual(quotes(both).map((x) => x.match), ['"版本 2"', '"多少钱"']);
+  assert.deepEqual(quotes('对比 12" 和 15" 两种屏幕。'), []);
+  // Chinese text often opens a quotation right after a number, with no space.
+  assert.deepEqual(quotes('4-14"下一步"已确认，B1"双重目标"不变。').map((x) => x.match), ['"下一步"', '"双重目标"']);
 });
