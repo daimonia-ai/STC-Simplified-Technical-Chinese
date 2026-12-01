@@ -2,7 +2,7 @@
 
 中文 | [English](README.en.md)
 
-![STC 价值总览：简短表达、删除废话、自然语句、统一术语、清楚指代、保留原意、界面文案和任务回执](https://raw.githubusercontent.com/daimonia-ai/STC-Simplified-Technical-Chinese/main/assets/stc-overview-v2.png)
+![STC 价值总览。左列：输出简短、废话更少、少些 AI 腔、用词准确、语体得当。右列：术语一致、指代清楚、保留原意、界面易懂、回执清楚。](https://raw.githubusercontent.com/daimonia-ai/STC-Simplified-Technical-Chinese/main/assets/stc-overview-v3.png)
 
 **STC 是给 AI 用的开源中文写作规范。** STC 提供表达规则、词表和检查工具，供 AI 生成、审阅和改写中文。可以通过命令行工具（CLI）、独立 skill（Agent 技能）或网页链接接入。
 

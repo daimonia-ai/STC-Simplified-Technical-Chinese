@@ -1,0 +1,47 @@
+{
+  "time": "2026-12-01T16:20:13.470884+08:00",
+  "ref": "docs: expand the README overview image to ten items",
+  "by": null,
+  "head": "a15f0f9e6e8ec4ac3f2265adfe20beecd07b36c6",
+  "base": "31409a01a7c551fe1e56b173745aaa0f34710c1f",
+  "whole": false,
+  "reviewer": {
+    "name": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  "degraded": null,
+  "round": 1,
+  "files": [
+    {
+      "path": "README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "c5ca51de4cf2cf9cda04defa455a859e278bb45c",
+      "final": "c5ca51de4cf2cf9cda04defa455a859e278bb45c"
+    },
+    {
+      "path": "README.en.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "23ae7403ba56c45c59531e48cc408dd6b6eac82a",
+      "final": "23ae7403ba56c45c59531e48cc408dd6b6eac82a"
+    }
+  ],
+  "findings": {
+    "must": 1,
+    "should": 3,
+    "nit": 0
+  },
+  "adopted": 1,
+  "rejected": [
+    {
+      "reason": "图片地址改相对路径：npm 页面也显示 README，npm 包不含 assets/，必须用绝对地址，v2 同样写法"
+    },
+    {
+      "reason": "用词准确补读者范围：说法与 README 表格一致"
+    },
+    {
+      "reason": "替代文字补每项说明：图下方的 STC 的做法表格已有完整文字"
+    }
+  ]
+}
