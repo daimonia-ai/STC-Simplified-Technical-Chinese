@@ -74,3 +74,17 @@ title: "规范"
     [3, 10, '"保存"'], [5, 10, '"取消"'],
   ]);
 });
+
+test('ASCII quotes pair left to right, so Chinese between two English quotations is not a quotation', () => {
+  const english = '定义 "prediction AI" 这个品类，在 "ChatGPT" 里建立认知。';
+  assert.deepEqual(quotes(english), []);
+  const mixed = '同时写 "AI" 和 "你好"。';
+  assert.deepEqual(quotes(mixed).map((x) => [x.col, x.match]), [[mixed.indexOf('"你好"') + 1, '"你好"']]);
+});
+
+test('An inch mark after a number does not take part in quote pairing', () => {
+  const line = '屏幕 12"，标题写 "你好"。';
+  assert.deepEqual(quotes(line).map((x) => [x.col, x.match]), [[line.indexOf('"你好"') + 1, '"你好"']]);
+  const version = '页面写着 "版本 2" 和 "护城河"。';
+  assert.deepEqual(quotes(version).map((x) => x.match), ['"版本 2"', '"护城河"']);
+});
