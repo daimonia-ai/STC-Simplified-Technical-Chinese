@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-01T16:46:08.109735+08:00",
+  "ref": "docs: drop 少些 AI 腔 and 审阅并优化 from the overview image",
+  "by": null,
+  "head": "5a8b992958a0248912af6d0e3a516fa5c6c3fa9c",
+  "base": "6bed6d35c5b34c51daab55614ccd0563ee39c66d",
+  "whole": false,
+  "reviewer": {
+    "name": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  "degraded": null,
+  "round": 1,
+  "files": [
+    {
+      "path": "README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "10d38541542aafb8b513e258cc209ae1ffa25017",
+      "final": "10d38541542aafb8b513e258cc209ae1ffa25017"
+    }
+  ],
+  "findings": {
+    "must": 0,
+    "should": 2,
+    "nit": 0
+  },
+  "adopted": 0,
+  "rejected": [
+    {
+      "reason": "图片地址改为指向分支：npm 页面也显示 README，必须用 main 上的绝对地址，合并后分支预览即一致"
+    },
+    {
+      "reason": "替代文字补每项说明：图下方的 STC 的做法表格已有完整文字"
+    }
+  ]
+}
