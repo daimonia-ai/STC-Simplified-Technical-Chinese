@@ -15,6 +15,8 @@ export function registerScope(profile, path = '') {
   if (profile !== 'for-web-dev') return null;
   // Customer proposals and share pages are checked as for-web-dev (D1) and are HTML, Markdown or text.
   // Script code and JSON hold interface strings: buttons, hints and errors.
+  // The file type is a proxy: buttons and <script> strings inside HTML count as page text, and page
+  // text written in TSX counts as interface strings unless the caller passes --profile for-document.
   const interfaceStrings = isJsonFile(path) || (isCodeFile(path) && !/\.html?$/i.test(path));
   return interfaceStrings ? 'interface' : 'formal';
 }

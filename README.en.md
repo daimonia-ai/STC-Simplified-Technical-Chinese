@@ -14,7 +14,7 @@
 | ✂️ **Length** | Give the answer or result first. Expand as the task requires. |
 | 🧹 **Unnecessary content** | Remove pleasantries, repeated conclusions, and explanations or exclusions the reader does not need. |
 | 💬 **Words and sentences** | Use the common words of the reader's field and complete sentences. Remove stock phrases, slogans, and empty modifiers. Use the standard name when one exists. When none exists, state the specific facts. |
-| 🗂️ **Register** | Formal documents and customer-facing materials use the written register: no colloquial words, slang, or figures of speech. Chat replies and interface hints can be colloquial. |
+| 🗂️ **Register** | Formal documents and customer-facing materials use the written register: no colloquial words, slang, or figures of speech. Chat replies and interface hints can be colloquial, but without slang or figures of speech. |
 | 📚 **Terms** | Use one name for each object and action. Follow the project term list for product and feature names. |
 | 🎯 **References** | Name the subject, condition, and action so readers do not have to guess what a pronoun refers to. |
 | 🛡️ **Meaning** | Keep facts, numbers, negation, permissions, and real uncertainty. |

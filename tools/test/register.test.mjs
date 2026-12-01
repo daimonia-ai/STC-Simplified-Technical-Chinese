@@ -23,11 +23,11 @@ const SPOKEN = [
 
 const WRITTEN = [
   '写清每项服务的交付内容和价格。',
-  '一并采购全部三项服务。',
+  '一并采购全部服务。',
   '采购线上执行服务时，必须同时采购品牌百科。',
-  '客户已确定项目负责人和年度预算。',
+  '目标用户约【待补：人数】，年消费支出约【待补：金额】。',
   '推广前先处理三项问题：同名品牌混淆、用户评价不足、第三方评分平台上的旧记录。',
-  '提高复访率，即已建档用户再次到访的比例。',
+  '促使已建档用户再次到访（复访）。',
 ];
 
 test('口语和比喻说法在文档里标为 G23 待确认', () => {
@@ -58,7 +58,7 @@ test('含这些字的标准词不报', () => {
   const text = [
     '买方在收到发票后 30 日内付款。买卖合同自签字之日起生效。',
     '用户购买会员后，可以导出报告。买家确认收货后，平台结算钱款。',
-    '本季度买量成本上升。基金在 3 月买入国债。买手店的订单增加。',
+    '本季度买量成本上升。基金在 3 月买入国债，5 月买进股票。买手店的订单增加。',
     '钱包余额不足时，扣款失败。反洗钱审查需要 2 个工作日。门店位于杭州钱塘区钱江路。',
     '比价时参考什么值得买上的评测。不再来回确认权限。',
   ].join('\n');
@@ -89,6 +89,17 @@ test('界面字符串可以用口语，俚语和比喻说法仍然报', () => {
   for (const path of ['Checkout.tsx', 'page.vue']) assert.deepEqual(matches(code, { path }), ['底子'], path);
   const json = JSON.stringify({ retry: '再来一次', tip: '这套组合拳很接地气' });
   assert.deepEqual(matches(json, { path: 'zh-CN.json', profile: 'for-web-dev' }), ['组合拳', '接地气']);
+});
+
+test('写在 TSX 里的对客正文，指定 for-document 后检查口语词', () => {
+  const code = 'export const Price = () => <p>全部一起买，人和钱都在。</p>;';
+  assert.deepEqual(matches(code, { path: 'Proposal.tsx' }), []);
+  assert.deepEqual(matches(code, { path: 'Proposal.tsx', profile: 'for-document' }), ['买', '钱']);
+});
+
+test('引号只在同一行内豁免', () => {
+  assert.deepEqual(matches('访谈原话：“人和钱都在”。', { profile: 'for-document' }), []);
+  assert.deepEqual(matches('访谈原话：“人和\n钱都在”。', { profile: 'for-document' }), ['钱']);
 });
 
 test('对话和规则文件不做语体检查', () => {
