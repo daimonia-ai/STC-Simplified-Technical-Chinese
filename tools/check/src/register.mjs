@@ -50,7 +50,9 @@ const HAS_HAN = new RegExp(`[${HAN}]`);
 
 /** Returns [{ index, match, entry }], sorted by position. Overlapping hits keep the longer word. */
 export function registerHits(source, compiled) {
-  const text = source.replace(OTHER_QUOTES, (s) => (s[0] !== '"' || HAS_HAN.test(s) ? ' '.repeat(s.length) : s));
+  // An odd count of ASCII quotes on a line usually means an inch mark such as 12"; leave it out of the pairing.
+  const paired = source.replace(/[^\n]+/g, (line) => ((line.match(/"/g) ?? []).length % 2 ? line.replace(/(?<=\d)"/g, ' ') : line));
+  const text = paired.replace(OTHER_QUOTES, (s) => (s[0] !== '"' || HAS_HAN.test(s) ? ' '.repeat(s.length) : s));
   const hits = [];
   for (const { entry, word } of compiled) {
     if (!word) continue;

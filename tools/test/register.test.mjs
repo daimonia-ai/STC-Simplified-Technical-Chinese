@@ -15,7 +15,7 @@ const matches = (text, opts) => register(text, opts).map((x) => x.match);
 const SPOKEN = [
   ['写清每项交付什么、多少钱。', '多少钱'],
   ['全部一起买。', '买'],
-  ['买线上执行时须含品牌百科。', '买'],
+  ['买推广服务时须含账号运营。', '买'],
   ['人和钱都在。', '钱'],
   ['推广前先补信任底子。', '底子'],
   ['让建档的人再来。', '再来'],
@@ -24,7 +24,7 @@ const SPOKEN = [
 const WRITTEN = [
   '写清每项服务的交付内容和价格。',
   '一并采购三项服务。',
-  '采购线上执行服务时，服务内容必须包含品牌百科。',
+  '采购推广服务时，服务内容必须包含账号运营。',
   '目标用户约【待补：人数】，年消费支出约【待补：金额】。',
   '推广前先处理三项问题：同名品牌混淆、用户评价不足、第三方评分平台上的旧记录。',
   '促使 App 里已建档的用户再次访问（复访）。',
@@ -101,6 +101,9 @@ test('英文双引号按从左到右配对，两段英文引文之间的中文�
   const line = '定义 "prediction AI" 这个品类，本方案以品类定义权打法为核心，在 "ChatGPT" 里建立认知。';
   assert.deepEqual(matches(line, { profile: 'for-document' }), ['打法']);
   assert.deepEqual(matches('用户问 "这个多少钱" 和 "哪家好"。', { profile: 'for-document' }), []);
+  // An inch mark after a number is not a quote.
+  assert.deepEqual(matches('尺寸 12"，方案打法，在 "ChatGPT" 中。', { profile: 'for-document' }), ['打法']);
+  assert.deepEqual(matches('页面写着 "版本 2" 和 "护城河"。', { profile: 'for-document' }), []);
 });
 
 test('引号只在同一行内豁免', () => {

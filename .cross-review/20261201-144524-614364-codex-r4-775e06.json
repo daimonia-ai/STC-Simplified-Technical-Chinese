@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-01T14:45:24.614214+08:00",
+  "ref": "feat: add G23 register rule and flag spoken words in formal documents",
+  "by": null,
+  "head": "4571c4d0a103d0e1b2f3aa7c5891d0f2a5005283",
+  "base": "f261681a786ccad4c984c0ce44d7d83211ebe66c",
+  "whole": false,
+  "reviewer": {
+    "name": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  "degraded": null,
+  "round": 4,
+  "files": [
+    {
+      "path": "tools/check/src/register.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "52ebb0c5bcfd84f69d2a392b19c1437173e893a4",
+      "final": "a5313f7c0363011ccbc06f5945d57cb294f45bcf"
+    },
+    {
+      "path": "tools/test/register.test.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "d22042db27b81dc34e3da6d5d177df4959ec006f",
+      "final": "275380c8f3b9bc254f72b9771e4637614a43a5f7"
+    }
+  ],
+  "findings": {
+    "must": 1,
+    "should": 0,
+    "nit": 0
+  },
+  "adopted": 1,
+  "rejected": []
+}
