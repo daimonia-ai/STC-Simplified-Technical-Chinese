@@ -1,0 +1,128 @@
+{
+  "time": "2026-12-15T17:09:36.640903+08:00",
+  "ref": "#19",
+  "by": "科龙（本机会话）",
+  "head": "7173f9d67b19ffba7a684749a37c2e092aac4ffd",
+  "base": null,
+  "whole": false,
+  "reviewer": {
+    "name": "subagent",
+    "model": "sonnet"
+  },
+  "degraded": "Codex 已停续费",
+  "round": 2,
+  "files": [
+    {
+      "path": "README.en.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "b1cb1e45d4d23226e1d1ac81ed3f9586d0275173",
+      "final": "b1cb1e45d4d23226e1d1ac81ed3f9586d0275173"
+    },
+    {
+      "path": "README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "1c5ba77a5fd9749a3b50f85e49142cb8553e46d4",
+      "final": "1c5ba77a5fd9749a3b50f85e49142cb8553e46d4"
+    },
+    {
+      "path": "SKILL.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "86e7707d389e9a96afa25394cc107157cfe51a76",
+      "final": "86e7707d389e9a96afa25394cc107157cfe51a76"
+    },
+    {
+      "path": "WEB.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "4a8230358d124acc0b529bb15cc2c4d238c65664",
+      "final": "4a8230358d124acc0b529bb15cc2c4d238c65664"
+    },
+    {
+      "path": "package-lock.json",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "a6fdfe94c1a91587f1493c05d6dac2266fa41bae",
+      "final": "a6fdfe94c1a91587f1493c05d6dac2266fa41bae"
+    },
+    {
+      "path": "package.json",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "ad70bc3b3c4bbe14f47c9891f735f1e1bac02af2",
+      "final": "ad70bc3b3c4bbe14f47c9891f735f1e1bac02af2"
+    },
+    {
+      "path": "rules/for-all.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "9aed6949ed12abdf4644f14df33bcfdc725cd352",
+      "final": "9aed6949ed12abdf4644f14df33bcfdc725cd352"
+    },
+    {
+      "path": "rules/for-instruction-writing.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "18b6670258cbbab8eefb2221e47a06d25d866be0",
+      "final": "18b6670258cbbab8eefb2221e47a06d25d866be0"
+    },
+    {
+      "path": "rules/web-dev-reference.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "17724cfa819931968c0df0fbad4788280d25f133",
+      "final": "17724cfa819931968c0df0fbad4788280d25f133"
+    },
+    {
+      "path": "snippets/agents-md.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "3643c307d91aaf07722ff27163ed2865393e6c81",
+      "final": "3643c307d91aaf07722ff27163ed2865393e6c81"
+    },
+    {
+      "path": "tools/README.md",
+      "kind": "doc",
+      "deleted": false,
+      "reviewed": "4a03c464a80af82dc45886001af2b19f5c034ac4",
+      "final": "4a03c464a80af82dc45886001af2b19f5c034ac4"
+    },
+    {
+      "path": "tools/check/src/anti-echo.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "b1c0e462495093bab8a3b97d929d83bb1276fb17",
+      "final": "85fa8d9c311f18b846918e0883c3da39a84e7671"
+    },
+    {
+      "path": "tools/check/src/core.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "d1808bf47439ec3e2ae2a83beae7fa29f40e79b9",
+      "final": "d1808bf47439ec3e2ae2a83beae7fa29f40e79b9"
+    },
+    {
+      "path": "tools/meta.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "bd0b760115cab695c5f32dc31f66c7ad41423689",
+      "final": "bd0b760115cab695c5f32dc31f66c7ad41423689"
+    },
+    {
+      "path": "tools/test/history.test.mjs",
+      "kind": "code",
+      "deleted": false,
+      "reviewed": "d99e4c213544572b5d7236f8cedce3045bf7eb1f",
+      "final": "94e0fbe6948a8d9bfe6ffecc80a4cfcafb0bcc9f"
+    }
+  ],
+  "findings": {
+    "must": 0,
+    "should": 2,
+    "nit": 0
+  },
+  "adopted": 2,
+  "rejected": []
+}
