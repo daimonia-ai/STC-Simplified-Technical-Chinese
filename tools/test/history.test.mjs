@@ -19,6 +19,7 @@ test('Where a rule came from is a G20 candidate in rule files and documents', ()
     '抽签规则（v51 起，优先于下文）。',
     '原先周一发，现在改成周五发。',
     '以前由人工汇总，改为脚本生成。',
+    '李明 2026-03-02 定内部统一用表格。',
   ]) {
     for (const path of ['AGENTS.md', 'guide.md']) assert.ok(hits(text, { path }).length, `${path}: ${text}`);
   }
@@ -46,6 +47,7 @@ test('Dates and versions that tell the reader what to do now stay out of the rep
     '第 3 周（Day 15-28）：扩展内容。',
     '（示例日期 2013-2014）',
     '（整理于 2026-03-02）',
+    '从 2026-03-02 定期检查一次。',
   ]) {
     for (const path of ['AGENTS.md', 'guide.md']) assert.deepEqual(hits(text, { path }).map((i) => i.match), [], `${path}: ${text}`);
   }
