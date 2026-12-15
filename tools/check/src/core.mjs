@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { issueAdvice } from './advice.mjs';
 import { asciiQuotePairs, segmentsFromCode, segmentsFromJson, segmentsFromMarkdown, isCodeFile, isJsonFile } from './extract.mjs';
-import { antiEchoCandidates } from './anti-echo.mjs';
+import { antiEchoCandidates, isRecordFile, isRecordHeading } from './anti-echo.mjs';
 import { uiPronounIssues } from './ui-pronouns.mjs';
 import { uiEchoIssues } from './ui-echo.mjs';
 import { compileRegister, registerHits, registerScope } from './register.mjs';
@@ -93,16 +93,17 @@ function sentenceLength(sentence) {
 /**
  * Returns a sorted list of issues: { line, col, rule, level, message, match }.
  * `register` is the G23 scope from registerScope(); it depends on the file, so lintText passes it.
+ * `record` marks a file that is itself a record (G20 keeps its history); lintText passes it too.
  */
-export function lintSegments(segments, profile, dictionary, { register = registerScope(profile) } = {}) {
+export function lintSegments(segments, profile, dictionary, { register = registerScope(profile), record = false } = {}) {
   const issues = [];
   const entries = dictionary.avoid
     .filter((e) => !e.profiles || e.profiles.includes(profile))
     .map((e) => ({ entry: e, patterns: compileEntry(e), soft: CONTEXT_DEPENDENT.some((p) => e.avoid.startsWith(p)) }));
   const registerWords = compileRegister(dictionary.register, register);
 
-  const add = (segment, index, rule, level, message, match, entry) => {
-    issues.push({ ...locate(segment, index), rule, level, message, match, ...issueAdvice(rule, message, entry, match) });
+  const add = (segment, index, rule, level, message, match, entry, kind) => {
+    issues.push({ ...locate(segment, index), rule, level, message, match, ...issueAdvice(rule, message, entry, match), ...(kind ? { kind } : {}) });
   };
   const scan = (segment, regex, fn, text = segment.text) => {
     regex.lastIndex = 0;
@@ -113,7 +114,14 @@ export function lintSegments(segments, profile, dictionary, { register = registe
   let usesNi = false;
   let usesNin = false;
 
+  // Level of the open “变更记录” heading. Its section is a record until a heading of the same or a higher level.
+  let recordLevel = 0;
+
   for (const original of segments) {
+    if (original.markdownHeading) {
+      const level = original.text.match(/#+/)[0].length;
+      if (!recordLevel || level <= recordLevel) recordLevel = isRecordHeading(original.text) ? level : 0;
+    }
     // Text inside “” or ‘’ is a quotation or a mention of a word, so word-level rules skip it.
     const segment = { ...original, text: original.text.replace(/“[^”\n]*”|‘[^’\n]*’/g, (s) => ' '.repeat(s.length)) };
     for (const { entry, patterns, soft } of entries) {
@@ -158,9 +166,9 @@ export function lintSegments(segments, profile, dictionary, { register = registe
       scan(segment, /[！!]/g, (m) => add(segment, m.index, 'C3', 'error', '对话里不得使用感叹号', m[0]));
     }
 
-    for (const candidate of antiEchoCandidates(segment.text, profile)) {
+    for (const candidate of antiEchoCandidates(segment.text, profile, { record: record || recordLevel > 0 })) {
       add(segment, candidate.index, 'G20', 'warning', candidate.message, candidate.match,
-        candidate.suggestion && { use: candidate.suggestion });
+        candidate.suggestion && { use: candidate.suggestion }, candidate.kind);
     }
 
     scan(original, /[「」『』]/g, (m) =>
@@ -193,7 +201,7 @@ export function lintSegments(segments, profile, dictionary, { register = registe
 export function lintText(text, { path = 'stdin.md', profile, dictionary = loadDictionary() } = {}) {
   const chosen = profile ?? detectProfile(path);
   const lines = text.split(/\r?\n/);
-  const findings = lintSegments(segmentsFor(path, text), chosen, dictionary, { register: registerScope(chosen, path) });
+  const findings = lintSegments(segmentsFor(path, text), chosen, dictionary, { register: registerScope(chosen, path), record: isRecordFile(path) });
   if (chosen === 'for-web-dev') findings.push(...uiPronounIssues(text, path), ...uiEchoIssues(text, path));
   const issues = findings.sort((a, b) => a.line - b.line || a.col - b.col).map((issue) => ({
     ...issueAdvice(issue.rule, issue.message, undefined, issue.match), ...issue, context: lines[issue.line - 1] ?? '',
