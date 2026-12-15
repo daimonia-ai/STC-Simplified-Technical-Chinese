@@ -51,31 +51,66 @@ const UI_ECHO = [
 const MONTH = '(?:0?[1-9]|1[0-2])';
 const DAY = '(?:0?[1-9]|[12]\\d|3[01])';
 // A bare 11-30 needs both zero-padded parts, and 12-24 个月 is a range.
-const DATE = `(?:20\\d{2}[-/.年]${MONTH}(?:[-/.月]${DAY}日?|月)?(?!\\d)|(?<![\\d-])(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?![\\d-]| ?(?:个|天|日|周|月|年|小时|分钟|秒|岁|人|条|字|次|倍|元|%))|(?<!\\d)${MONTH} ?月 ?${DAY} ?[日号])`;
-const DECIDED = '(?:拍板|敲定|定过|定的|定为|定下|定(?=[：:，,。；;）)\\]]|$)|同意|点头|确认|要求|指出|反馈|提出|原话|口径|决定)';
-const CHANGED = '(?:改成|改为|改由|换成|换为|取代|废弃|废止|停用|删除|删掉|移除|下线|新增|加入|并入|合并|重写|改写|订正|更正|调整|升级|收紧|放宽)';
-const NOT_ACTOR = '(?!截至|截止|数据|统计|更新|生效|发布|发表|出版|写于|整理|采集|实抓|访问|抓取|查询|检索|实测|测试|核对|核实|施行|有效|到期|创建|示例)';
+const FULL_DATE = `(?:20\\d{2}[-/.]${MONTH}[-/.]${DAY}(?!\\d)|20\\d{2} ?年 ?${MONTH} ?月 ?${DAY} ?[日号]|(?<![\\d-])(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?![\\d-]| ?(?:个|天|日|周|月|年|小时|分钟|秒|岁|人|条|字|次|倍|元|%))|(?<![\\d年] ?)${MONTH} ?月 ?${DAY} ?[日号])`;
+const DATE = `(?:${FULL_DATE}|20\\d{2}[-/.]${MONTH}(?![-/.\\d])|20\\d{2} ?年 ?${MONTH} ?月(?! ?\\d))`;
+// 2026-12-31 前确认 is a deadline, not a decision made on that day.
+const NOT_DEADLINE = '(?! ?(?:前|之前|以前|后|之后|以后|内|止|截止|到期))';
+// A person or a role. （新华社 2025-11-01） cites a source, so organization names do not count.
+const ORGANIZATION = '(?:部|局|委|院|所|会|社|网|报|台|公司|集团|大学|咨询|研究|智库|银行|证券|法院|政府|平台)';
+const NOT_ACTOR = '(?:截至|截止|数据|统计|更新|生效|发布|发表|出版|写于|整理|采集|实抓|访问|抓取|查询|检索|实测|测试|核对|核实|施行|有效|到期|创建|示例)';
+const ACTOR = `(?:[A-Z][a-z]{1,15}|(?!${NOT_ACTOR})[${HAN}]{2,4}(?<!${ORGANIZATION}|[于在到从自至]))`;
+const DECIDED = '(?:拍板|敲定|定过|定的|定下|定(?=[：:，,。；;）)\\]]|$)|同意|点头|原话|决定)';
+// These words also appear in ordinary instructions, so they need a person next to the date.
+const SAID = '(?:确认|要求|指出|反馈|提出|判断|提议|建议)';
+const CHANGED = '(?:改成|改为|改由|换成|换为|取代|新增|加入|并入|合并|重写|改写|订正|更正)';
+const VERSION = '(?<![A-Za-z0-9.])[vV]\\d+(?:\\.\\d+)*';
 const HISTORY = [
-  // （来源：负责人 2026-03-02，……）；起因：……
-  /(?:^|[\s（(>*。；;])(?:起因|事故经过|修改原因|改动原因|变更原因|改动经过|改动沿革|版本沿革)(?:\*\*|__)?(?:[：:]|是|为)[^\n]{0,24}/g,
-  // 2026-03-02 负责人拍板；负责人 2026-03-02 定；2026-03-02 起改为……
-  new RegExp(`${DATE}[^。！？；;\\n|]{0,14}?${DECIDED}`, 'g'),
-  new RegExp(`${DATE}[^。！？；;\\n|]{0,10}?${CHANGED}`, 'g'),
+  // 起因：……；版本沿革：……
+  /(?:^|[\s（(>*，,。；;])(?:起因|事故经过|修改原因|改动原因|变更原因|改动经过|改动沿革|版本沿革)(?:\*\*|__)?(?:[：:]|是|为)[^\n]{0,24}/g,
+  // 2026-03-02 负责人拍板；2026-03-02 起改为……
+  new RegExp(`${DATE}${NOT_DEADLINE}[^。！？；;\\n|]{0,14}?${DECIDED}`, 'g'),
+  new RegExp(`${DATE}${NOT_DEADLINE}[^。！？；;\\n|]{0,10}?${CHANGED}`, 'g'),
   // 负责人 2026-03-02 定内部统一用表格
-  new RegExp(`${DATE} ?定(?![期时点量价位义向制性级额居金稿型])`, 'g'),
+  new RegExp(`${DATE} ?定(?![期时点量价位义向制性级额居金稿型于])`, 'g'),
+  // 2026-03-02 李明要求……；李明 2026-03-02 确认……
+  new RegExp(`${DATE}${NOT_DEADLINE}(?:起|当天)?[，, ]?${ACTOR} ?${SAID}`, 'g'),
+  new RegExp(`${ACTOR} ?${DATE}${NOT_DEADLINE} ?${SAID}`, 'g'),
   // （负责人 2026-03-02）；（来源：负责人 2026-03-02，……）
-  new RegExp(`[（(](?:来源[：:] ?)?${NOT_ACTOR}(?:[A-Z][A-Za-z]{1,15}|[${HAN}]{2,4}) ?${DATE}[^）)\\n]{0,60}[）)]?`, 'g'),
-  // v51 起；自 v3 起；v2.1 新增
-  new RegExp(`(?<![A-Za-z0-9.])[vV]\\d+(?:\\.\\d+)* ?(?:起|${CHANGED})`, 'g'),
+  new RegExp(`[（(](?:来源[：:] ?)?${ACTOR} ?${FULL_DATE}${NOT_DEADLINE}[^）)\\n]{0,60}[）)]?`, 'g'),
+  // v51 起，……；v2.1 新增。“v2.1 起支持……”是版本要求
+  new RegExp(`${VERSION} ?(?:起(?![，, ]?(?:不再|不|支持|要求|需|必须|可|才|能|提供|内置|自带|默认))|${CHANGED})`, 'g'),
   // 原先写……现在改成……；以前是……，改为……
-  new RegExp(`(?:原先|原来|以前|此前|之前|旧版|上一版|早先)${CLAUSE}{0,30}?(?:现在|现已|如今|后来|改成|改为|换成|换为)`, 'g'),
+  new RegExp(`(?:原先|原来|以前|此前|旧版|上一版|早先)${CLAUSE}{0,30}?(?:后来|改成|改为|换成|换为)`, 'g'),
 ];
-// Files that are records keep their history. The name decides: decisions.md, CHANGELOG.md, 变更记录.md, daily_log/….
-const RECORD_FILE = /(?:^|[\\/])(?:[^\\/]*(?:decisions?|changelog|change[-_ ]log|backlog|history|release[-_ ]?notes?|minutes|retro|postmortem|worklog|journal|决策记录|决定记录|拍板记录|变更记录|变更日志|更新日志|修订记录|会议纪要|纪要|复盘|工作记录|日志)[^\\/]*|daily_log[\\/].*|logs?[\\/].*)$/i;
+
+// A date that has not come yet is a plan, not history.
+function isPlanned(text, today = new Date()) {
+  const m = text.match(new RegExp(`(20\\d{2})(?:[-/.]| ?年 ?)(${MONTH})(?:(?:[-/.]| ?月 ?)(${DAY}))?`));
+  if (!m) return false;
+  const now = [today.getFullYear(), today.getMonth() + 1, today.getDate()];
+  const date = [Number(m[1]), Number(m[2]), m[3] ? Number(m[3]) : 0];
+  for (let i = 0; i < 3; i += 1) if (date[i] !== now[i]) return date[i] > now[i];
+  return false;
+}
+
+// Files that are records keep their history. The name decides: decisions.md, m01_changelog.md, 会议纪要_李明.md.
+// Words with other meanings (history, minutes, journal) count only at the end of the name, so history-of-china.md is a document.
+const RECORD_NAME = new RegExp([
+  '(?:^|[-_. ])(?:decisions|decision[-_ ](?:log|records?)|change[-_ ]?logs?|backlogs?|work[-_ ]?logs?|postmortems?)(?=[-_. ])',
+  '(?:^|[-_. ])(?:history|release[-_ ]?notes|minutes|retro|retrospective|journal|log)(?:[-_. ](?:v?\\d[\\d.]*|zh|en|cn))*\\.\\w+$',
+  '(?:决策记录|决定记录|拍板记录|变更记录|变更日志|更新日志|修订记录|纪要|复盘|工作记录|日志)(?=[-_. （(])',
+].join('|'), 'i');
+
+export function isRecordFile(path) {
+  const parts = String(path).split(/[\\/]/).filter((p) => p && p !== '.');
+  const name = parts.pop() ?? '';
+  if (/^(?:AGENTS|CLAUDE|SKILL|README)\b/i.test(name)) return false;
+  return RECORD_NAME.test(name) || parts.includes('daily_log') || /^logs?$/i.test(parts.at(-1) ?? '');
+}
+
 // A section that is a record inside another file, such as “## 变更记录”.
 const RECORD_HEADING = /(?:变更|更新|修订|改动|版本|决策|拍板)(?:记录|日志|历史|沿革)|changelog|release notes|revision history/i;
 
-export const isRecordFile = (path) => RECORD_FILE.test(String(path));
 export const isRecordHeading = (text) => RECORD_HEADING.test(text);
 export const HISTORY_ADVICE = '正文只留现在的内容。谁定的、哪天定的、起因、以前怎样，移到决策记录、变更记录或提交说明；日期影响读者现在怎么做的，保留并记录理由。';
 
@@ -102,7 +137,7 @@ export function antiEchoCandidates(text, profile, { record = false } = {}) {
     '制作取舍可能多余：结合整句判断读者是否需要这项使用边界');
   if (!record && (profile === 'for-document' || profile === 'for-instruction-writing')) {
     for (const pattern of HISTORY) {
-      scan(pattern, '来历可能写进了正文：谁定的、哪天定的、起因、以前怎样，读者照着做时用不上', undefined, HISTORY_ADVICE, 'history');
+      scan(pattern, '来历可能写进了正文：谁定的、哪天定的、起因、以前怎样，读者照着做时用不上', (m) => !isPlanned(m), HISTORY_ADVICE, 'history');
     }
   }
   if (profile === 'for-web-dev') {
