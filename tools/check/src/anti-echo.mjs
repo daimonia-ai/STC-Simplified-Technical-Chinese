@@ -56,9 +56,9 @@ const DATE = `(?:${FULL_DATE}|20\\d{2}[-/.]${MONTH}(?![-/.\\d])|20\\d{2} ?年 ?$
 // 2026-12-31 前确认 is a deadline, not a decision made on that day.
 const NOT_DEADLINE = '(?! ?(?:前|之前|以前|后|之后|以后|内|止|截止|到期))';
 // A person or a role. （新华社 2025-11-01） cites a source, so organization names do not count.
-const ORGANIZATION = '(?:部|局|委|院|所|会|社|网|报|台|公司|集团|大学|咨询|研究|智库|银行|证券|法院|政府|平台)';
+const ORGANIZATION = '(?:部|局|委|院|所|会|社|网|报|台|公司|集团|大学|咨询|研究|智库|银行|证券|法院|政府|平台|麦肯锡|德勤|普华永道|毕马威|安永|埃森哲|贝恩|艾瑞|艾媒|易观|高德纳)';
 const NOT_ACTOR = '(?:截至|截止|数据|统计|更新|生效|发布|发表|出版|写于|整理|采集|实抓|访问|抓取|查询|检索|实测|测试|核对|核实|施行|有效|到期|创建|示例)';
-const ACTOR = `(?:[A-Z][a-z]{1,15}|(?!${NOT_ACTOR})[${HAN}]{2,4}(?<!${ORGANIZATION}|[于在到从自至]))`;
+const ACTOR = `(?:(?!Gartner|Forrester|Statista|Nielsen|Reuters|Bloomberg|Deloitte|Accenture)[A-Z][a-z]{1,15}|(?!${NOT_ACTOR})[${HAN}]{2,4}(?<!${ORGANIZATION}|[于在到从自至]))`;
 const DECIDED = '(?:拍板|敲定|定过|定的|定下|定(?=[：:，,。；;）)\\]]|$)|同意|点头|原话|决定)';
 // These words also appear in ordinary instructions, so they need a person next to the date.
 const SAID = '(?:确认|要求|指出|反馈|提出|判断|提议|建议)';
@@ -74,7 +74,7 @@ const HISTORY = [
   new RegExp(`${DATE} ?定(?![期时点量价位义向制性级额居金稿型于])`, 'g'),
   // 2026-03-02 李明要求……；李明 2026-03-02 确认……
   new RegExp(`${DATE}${NOT_DEADLINE}(?:起|当天)?[，, ]?${ACTOR} ?${SAID}`, 'g'),
-  new RegExp(`${ACTOR} ?${DATE}${NOT_DEADLINE} ?${SAID}`, 'g'),
+  new RegExp(`${ACTOR} ?于? ?${DATE}${NOT_DEADLINE} ?${SAID}`, 'g'),
   // （负责人 2026-03-02）；（来源：负责人 2026-03-02，……）
   new RegExp(`[（(](?:来源[：:] ?)?${ACTOR} ?${FULL_DATE}${NOT_DEADLINE}[^）)\\n]{0,60}[）)]?`, 'g'),
   // v51 起，……；v2.1 新增。“v2.1 起支持……”是版本要求
